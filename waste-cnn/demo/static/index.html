@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4f1">
+  <title>Phân loại rác — DCNN GAP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Trang chủ demo phân loại rác">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span>Phân loại rác</span>
+      </a>
+      <div id="status" class="status" role="status"><span class="status-dot"></span><span>Đang kiểm tra</span></div>
+    </header>
+
+    <div id="model-warning" class="model-warning" role="alert" hidden>
+      Chưa tìm thấy model. Đặt <code>model.onnx</code> vào <code>demo/model/</code> rồi khởi động lại server.
+    </div>
+
+    <main class="workspace">
+      <section class="image-panel" aria-label="Ảnh cần phân loại">
+        <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Chọn hoặc thả ảnh vào đây">
+          <div id="empty-state" class="empty-state">
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <strong>Thử một hình ảnh</strong>
+            <span>Thả ảnh, dán từ clipboard hoặc chọn tệp</span>
+          </div>
+          <img id="preview" alt="Ảnh được chọn để phân loại" hidden>
+          <div id="camera-view" class="camera-view" hidden>
+            <video id="camera-video" autoplay playsinline muted></video>
+            <div class="camera-actions">
+              <button id="capture-button" class="button button-dark" type="button">Chụp ảnh</button>
+              <button id="close-camera" class="button button-light" type="button">Đóng camera</button>
+            </div>
+          </div>
+        </div>
+        <div class="image-actions">
+          <input id="file-input" type="file" accept="image/*" hidden>
+          <button id="choose-button" class="button button-dark" type="button">Chọn ảnh</button>
+          <button id="camera-button" class="button button-light" type="button">Camera</button>
+          <span class="hint">PNG, JPG · tối đa 10 MB</span>
+        </div>
+      </section>
+
+      <section id="verdict" class="verdict" aria-live="polite" aria-atomic="true">
+        <div class="verdict-empty">
+          <span class="verdict-kicker">KẾT QUẢ</span>
+          <h1>Chưa có ảnh</h1>
+          <p>Chọn một hình ảnh để bắt đầu phân loại.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="model-caption">DCNN GAP <span>·</span> Test 92.48%</span>
+      <button id="metrics-button" class="text-button" type="button">Kết quả train</button>
+    </footer>
+  </div>
+
+  <dialog id="metrics-dialog" class="metrics-dialog" aria-labelledby="metrics-title">
+    <div class="dialog-head">
+      <div><span class="verdict-kicker">DCNN GAP</span><h2 id="metrics-title">Kết quả huấn luyện</h2></div>
+      <button id="dialog-close" class="close-button" type="button" aria-label="Đóng">×</button>
+    </div>
+    <div id="metrics-content" class="metrics-content"><p>Đang tải số liệu…</p></div>
+  </dialog>
+</body>
+</html>

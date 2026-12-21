@@ -6,3 +6,10 @@ __pycache__/
 *.pyc
 
 logs/
+
+
+*.pth
+*.zip
+
+*.onnx
+
